@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY WORLD GURU — Bespoke Travel Design, Santorini</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Colors extracted from the logo */
+    --logo-orange: #E8652E;
+    --logo-orange-soft: #F07A48;
+    --logo-orange-deep: #C9511F;
+    --logo-charcoal: #3D3D3D;
+    --logo-charcoal-deep: #2A2A2A;
+    --ivory: #F5F1EA;
+    --ivory-deep: #EBE4D8;
+    --ivory-pure: #FAF7F2;
+    --gold: #C9A961;
+    --gold-soft: #D4B97E;
+    --muted: #9A9A9A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--ivory-pure);
+    color: var(--logo-charcoal);
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 26px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(61, 61, 61, 0.06);
+    transition: padding 0.4s ease, background 0.4s ease;
+  }
+
+  nav.scrolled { padding: 16px 60px; background: rgba(250, 247, 242, 0.98); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--logo-charcoal);
+  }
+
+  .nav-logo svg { width: 40px; height: 40px; }
+
+  .nav-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 42px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--logo-charcoal);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 1px;
+    background: var(--logo-orange);
+    transition: width 0.4s ease;
+  }
+
+  .nav-links a:hover { color: var(--logo-orange); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 11px 26px;
+    border: 1px solid var(--logo-orange);
+    background: transparent;
+    color: var(--logo-orange);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    transition: all 0.3s ease;
+  }
+
+  .nav-cta:hover {
+    background: var(--logo-orange);
+    color: var(--ivory-pure);
+  }
+
+  .mobile-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--logo-charcoal); }
+
+  .mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: #faf7f2;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  transition: right 0.3s ease;
+}
+
+.mobile-menu.open {
+  right: 0;
+}
+
+.mobile-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    background: var(--ivory-pure);
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+    margin-bottom: 40px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--logo-orange);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 100px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--logo-orange);
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--logo-charcoal);
+    max-width: 540px;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 42px;
+    background: var(--logo-orange);
+    color: var(--ivory-pure);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.4s ease;
+    border: 1px solid var(--logo-orange);
+  }
+
+  .hero-cta:hover {
+    background: transparent;
+    color: var(--logo-orange);
+  }
+
+  .hero-cta svg {
+    width: 14px; height: 14px;
+    transition: transform 0.3s ease;
+  }
+
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  .hero-location {
+    margin-top: 80px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-location span { color: var(--logo-orange); }
+
+  /* Sections */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+    margin-bottom: 30px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--logo-orange);
+  }
+
+  /* About */
+  .about {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .about-content .section-title { max-width: 500px; }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--logo-charcoal);
+    margin-bottom: 24px;
+  }
+
+  .about-signature {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(61, 61, 61, 0.12);
+  }
+
+  .about-signature-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    margin-bottom: 4px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .about-signature-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--ivory);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--logo-orange);
+    opacity: 0.4;
+    z-index: 0;
+  }
+
+  .about-visual svg {
+    width: 55%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Services */
+  .services {
+    background: var(--ivory);
+  }
+
+  .services-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(61, 61, 61, 0.1);
+    border: 1px solid rgba(61, 61, 61, 0.1);
+  }
+
+  .service-card {
+    background: var(--ivory);
+    padding: 60px 40px;
+    transition: all 0.4s ease;
+    position: relative;
+  }
+
+  .service-card:hover {
+    background: var(--ivory-pure);
+    transform: translateY(-4px);
+  }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--logo-orange);
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-weight: 500;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--logo-charcoal);
+    line-height: 1.7;
+  }
+
+  .service-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--logo-orange);
+    margin: 24px 0;
+  }
+
+  /* How It Works */
+  .process-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .process-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 60px;
+    position: relative;
+  }
+
+  .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--logo-orange), transparent);
+    opacity: 0.5;
+  }
+
+  .process-step {
+    text-align: center;
+    position: relative;
+  }
+
+  .process-dot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ivory-pure);
+    border: 1px solid var(--logo-orange);
+    margin: 0 auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--logo-orange);
+    position: relative;
+    z-index: 2;
+    font-weight: 500;
+  }
+
+  .process-step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 14px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .process-step p {
+    font-size: 14px;
+    color: var(--logo-charcoal);
+    line-height: 1.7;
+  }
+
+  /* Destinations */
+  .destinations {
+    background: var(--logo-charcoal-deep);
+    color: var(--ivory-pure);
+  }
+
+  .destinations .section-title { color: var(--ivory-pure); }
+
+  .destinations-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .destinations-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 80px;
+  }
+
+  .destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(245, 241, 234, 0.08);
+  }
+
+  .destination-card {
+    background: var(--logo-charcoal-deep);
+    padding: 50px 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .destination-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--logo-orange);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .destination-card:hover { background: #353535; }
+  .destination-card:hover::before { transform: scaleX(1); }
+
+  .destination-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    color: var(--ivory-pure);
+  }
+
+  .destination-card .country {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+  }
+
+  /* Testimonials */
+  .testimonials-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .testimonial {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .testimonial-quote::before {
+    content: '"';
+    display: block;
+    font-size: 80px;
+    color: var(--logo-orange);
+    line-height: 0.5;
+    margin-bottom: 30px;
+    font-style: normal;
+  }
+
+  .testimonial-author {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: var(--logo-charcoal-deep);
+  }
+
+  .testimonial-location {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+  }
+
+  .testimonial-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+
+  .testimonial-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(61, 61, 61, 0.15);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .testimonial-dot.active {
+    background: var(--logo-orange);
+    transform: scale(1.3);
+  }
+
+  /* Contact */
+  .contact {
+    background: var(--ivory);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .contact-info .section-title { max-width: 450px; }
+
+  .contact-text {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--logo-charcoal);
+    margin-bottom: 40px;
+  }
+
+  .contact-details {
+    list-style: none;
+    margin-top: 40px;
+  }
+
+  .contact-details li {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(61, 61, 61, 0.1);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .contact-details li span:first-child {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--logo-orange);
+  }
+
+  .contact-details li span:last-child {
+    color: var(--logo-charcoal-deep);
+  }
+
+  .contact-form {
+    background: var(--ivory-pure);
+    padding: 60px;
+    border: 1px solid rgba(61, 61, 61, 0.08);
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 14px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(61, 61, 61, 0.15);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--logo-charcoal-deep);
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-bottom-color: var(--logo-orange);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 20px;
+    background: var(--logo-orange);
+    color: var(--ivory-pure);
+    border: 1px solid var(--logo-orange);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    font-weight: 400;
+  }
+
+  .submit-btn:hover {
+    background: var(--logo-orange-deep);
+    border-color: var(--logo-orange-deep);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--logo-charcoal-deep);
+    color: var(--ivory-pure);
+    padding: 60px 60px 30px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 50px;
+    border-bottom: 1px solid rgba(245, 241, 234, 0.1);
+  }
+
+  .footer-brand .nav-logo { color: var(--ivory-pure); margin-bottom: 20px; }
+  .footer-brand p {
+    font-size: 13px;
+    color: rgba(245, 241, 234, 0.6);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--logo-orange);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+
+  .footer-col a {
+    color: rgba(245, 241, 234, 0.7);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.3s ease;
+  }
+
+  .footer-col a:hover { color: var(--logo-orange); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(245, 241, 234, 0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Animations */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .services-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .destinations-grid { grid-template-columns: repeat(3, 1fr); }
+    .about, .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .process-grid::before { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .mobile-toggle { display: block; }
+    section { padding: 80px 24px; }
+    .hero { padding: 120px 24px 60px; }
+    .services-grid, .process-grid { grid-template-columns: 1fr; }
+    .destinations-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .contact-form { padding: 36px 24px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 10px; }
+    .hero-eyebrow::before, .hero-eyebrow::after { width: 20px; margin: 0 10px; }
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--ivory-pure);
+    z-index: 101;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .mobile-menu.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--logo-charcoal-deep);
+    text-decoration: none;
+    font-weight: 300;
+  }
+
+  .mobile-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--logo-charcoal-deep);
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="myworldguru1.png" alt="Logo" style="width: 65px;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Consultation</button>
+  <button class="mobile-toggle" onclick="document.getElementById('mobileMenu').classList.add('open')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">×</button>
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#services" onclick="document.getElementById('mobileMenu').classList.remove('open')">Services</a>
+  <a href="#process" onclick="document.getElementById('mobileMenu').classList.remove('open')">Process</a>
+  <a href="#destinations" onclick="document.getElementById('mobileMenu').classList.remove('open')">Destinations</a>
+  <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-inner fade-in">
+    <div class="hero-eyebrow">Bespoke Travel Design · Santorini</div>
+    <h1>Journeys crafted<br>with <em>intention</em></h1>
+    <p class="hero-sub">A private travel concierge for discerning travelers. We design deeply personal itineraries across the Greek islands — and beyond.</p>
+    <a href="#contact" class="hero-cta">
+      Begin Your Journey
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="5" y1="12" x2="19" y2="12"/>
+        <polyline points="12 5 19 12 12 19"/>
+      </svg>
+    </a>
+    <div class="hero-location">Based in <span>Santorini</span> · Serving the World</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="about-content fade-in">
+      <div class="section-label">— Our Philosophy</div>
+      <h2 class="section-title">Travel as a <em>personal art</em>, not a product</h2>
+      <p class="about-text">My World Guru is a boutique travel design studio founded on a simple belief: that the finest journeys are not booked — they are composed. Each itinerary is a quiet conversation between place, person, and moment.</p>
+      <p class="about-text">From our atelier in Santorini, we work with a small number of clients each season, devoting the time and care that truly extraordinary travel demands.</p>
+      <div class="about-signature">
+        <div class="about-signature-name">— The My World Guru Atelier</div>
+        <div class="about-signature-title">Santorini, Greece · Est. 2018</div>
+      </div>
+    </div>
+    <div class="about-visual fade-in">
+      <img src="myworldguru2.jpg" alt="about logo icon">
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="services-inner">
+    <div class="services-header fade-in">
+      <div class="section-label">— What We Offer</div>
+      <h2 class="section-title">A considered suite of <em>services</em></h2>
+    </div>
+    <div class="services-grid fade-in">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Private Travel Design</h3>
+        <div class="service-divider"></div>
+        <p>Fully bespoke itineraries, composed from the ground up around your rhythm, taste, and intention.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Luxury Accommodation</h3>
+        <div class="service-divider"></div>
+        <p>Curated selection of the finest villas, suites, and retreats — many beyond public booking channels.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Exclusive Experiences</h3>
+        <div class="service-divider"></div>
+        <p>Private access to artisans, chefs, captains, and places reserved for those who know where to look.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h3>Concierge Support</h3>
+        <div class="service-divider"></div>
+        <p>A dedicated point of contact before, during, and after your journey — attentive, discreet, always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="process-inner">
+    <div class="process-header fade-in">
+      <div class="section-label">— How It Works</div>
+      <h2 class="section-title">Four quiet steps to an <em>extraordinary</em> journey</h2>
+    </div>
+    <div class="process-grid fade-in">
+      <div class="process-step">
+        <div class="process-dot">I</div>
+        <h3>Discovery Call</h3>
+        <p>A thoughtful conversation to understand your desires, pace, and the moments that matter most to you.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-dot">II</div>
+        <h3>Trip Design</h3>
+        <p>We compose a detailed, hand-crafted itinerary — presented as a private document for your review.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-dot">III</div>
+        <h3>Refinement</h3>
+        <p>Together we refine every detail until the journey feels entirely, unmistakably yours.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-dot">IV</div>
+        <h3>Travel Support</h3>
+        <p>We remain at your side throughout — anticipating needs, adjusting quietly, ensuring ease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="destinations" class="destinations">
+  <div class="destinations-inner">
+    <div class="destinations-header fade-in">
+      <div class="section-label">— Featured Destinations</div>
+      <h2 class="section-title">The Greek islands, <em>intimately</em> known</h2>
+    </div>
+    <div class="destinations-grid fade-in">
+      <div class="destination-card">
+        <h3>Santorini</h3>
+        <div class="country">Cyclades</div>
+      </div>
+      <div class="destination-card">
+        <h3>Mykonos</h3>
+        <div class="country">Cyclades</div>
+      </div>
+      <div class="destination-card">
+        <h3>Athens</h3>
+        <div class="country">Attica</div>
+      </div>
+      <div class="destination-card">
+        <h3>Paros</h3>
+        <div class="country">Cyclades</div>
+      </div>
+      <div class="destination-card">
+        <h3>Naxos</h3>
+        <div class="country">Cyclades</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header fade-in">
+      <div class="section-label">— In Their Words</div>
+      <h2 class="section-title">Voices of our <em>guests</em></h2>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="testimonial-quote" id="testimonialQuote">They didn't plan a trip — they understood what we needed before we could articulate it. Every detail felt considered, nothing felt arranged.</div>
+      <div class="testimonial-author" id="testimonialAuthor">Alexandra & James W.</div>
+      <div class="testimonial-location" id="testimonialLocation">London · Santorini, 2025</div>
+    </div>
+    <div class="testimonial-nav">
+      <button class="testimonial-dot active" data-index="0"></button>
+      <button class="testimonial-dot" data-index="1"></button>
+      <button class="testimonial-dot" data-index="2"></button>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <div class="section-label">— Begin the Conversation</div>
+      <h2 class="section-title">A private consultation, <em>without obligation</em></h2>
+      <p class="contact-text">We accept a limited number of new clients each season. Share a few details about the journey you envision, and we will respond personally within 48 hours.</p>
+      <ul class="contact-details">
+        <li><span>Location</span><span>Oia, Santorini 847 02</span></li>
+        <li><span>Email</span><span>atelier@myworldguru.com</span></li>
+        <li><span>Telephone</span><span>+30 22860 00000</span></li>
+        <li><span>Hours</span><span>Mon — Sat, 10:00 — 19:00 EET</span></li>
+      </ul>
+    </div>
+    <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Destination</label>
+          <select>
+            <option>Santorini</option>
+            <option>Mykonos</option>
+            <option>Athens</option>
+            <option>Paros</option>
+            <option>Naxos</option>
+            <option>Multiple Islands</option>
+            <option>Beyond Greece</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Travel Dates</label>
+          <input type="text" placeholder="e.g. June 2026">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Vision</label>
+        <textarea rows="3" placeholder="A few words on the journey you imagine..."></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Request Private Consultation</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <img src="myworldguru2.jpg" alt="Footer Logo" style="width: 30px;">
+        <span class="nav-logo-text" style="color:var(--ivory-pure)">MY WORLD GURU</span>
+      </a>
+      <p>A private travel design atelier, based in Santorini. Crafting considered journeys for discerning travelers since 2018.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Travel Design</a></li>
+        <li><a href="#">Accommodation</a></li>
+        <li><a href="#">Experiences</a></li>
+        <li><a href="#">Concierge</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:atelier@myworldguru.com">atelier@myworldguru.com</a></li>
+        <li><a href="#">+30 22860 00000</a></li>
+        <li><a href="#">Oia, Santorini</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 My World Guru. All rights reserved.</span>
+    <span>Privacy · Terms · Cookies</span>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const testimonials = [
+    {
+      quote: "They didn't plan a trip — they understood what we needed before we could articulate it. Every detail felt considered, nothing felt arranged.",
+      author: "Alexandra & James W.",
+      location: "London · Santorini, 2025"
+    },
+    {
+      quote: "The kind of travel experience that quietly changes how you see a place. Intimate, unhurried, and entirely ours.",
+      author: "Sophie Laurent",
+      location: "Paris · Cyclades, 2025"
+    },
+    {
+      quote: "A rare combination of deep local knowledge and genuine taste. We have not traveled this well in twenty years.",
+      author: "Michael & Elena R.",
+      location: "New York · Athens & Islands, 2024"
+    }
+  ];
+
+  const dots = document.querySelectorAll('.testimonial-dot');
+  const quoteEl = document.getElementById('testimonialQuote');
+  const authorEl = document.getElementById('testimonialAuthor');
+  const locationEl = document.getElementById('testimonialLocation');
+  let currentTestimonial = 0;
+
+  function showTestimonial(index) {
+    quoteEl.style.opacity = 0;
+    authorEl.style.opacity = 0;
+    locationEl.style.opacity = 0;
+    setTimeout(() => {
+      quoteEl.textContent = testimonials[index].quote;
+      authorEl.textContent = testimonials[index].author;
+      locationEl.textContent = testimonials[index].location;
+      quoteEl.style.opacity = 1;
+      authorEl.style.opacity = 1;
+      locationEl.style.opacity = 1;
+    }, 300);
+    dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    currentTestimonial = index;
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      showTestimonial(parseInt(dot.dataset.index));
+    });
+  });
+
+  [quoteEl, authorEl, locationEl].forEach(el => {
+    el.style.transition = 'opacity 0.3s ease';
+  });
+
+  setInterval(() => {
+    showTestimonial((currentTestimonial + 1) % testimonials.length);
+  }, 7000);
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    const originalText = btn.textContent;
+    btn.textContent = 'Thank you — we will be in touch shortly';
+    btn.style.background = '#2A2A2A';
+    btn.style.borderColor = '#2A2A2A';
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      e.target.reset();
+    }, 3500);
+  }
+</script>
+
+</body>
+</html>
+
